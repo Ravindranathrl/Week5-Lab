@@ -1,0 +1,450 @@
+
+Page
+56
+of 75
+CMPE 280 — Week 5
+CMPE 280: Web UI Design and
+Development
+Instructor: Dr. Xiuduan Fang | Fall
+2025
+Week 5: AJAX & JSON APIs; Fetch
+Pattern & Error UX
+Agenda
+• Week 4 Recap
+• Part 1: Why AJAX & APIs matter
+• Part 2: JavaScript Foundations for APIs
+• Part 3: Fetch API essentials
+• Part 4: Error handling & UX
+• Part 5: Best practices & patterns
+• Micro-labs & Capstone labs
+Recap: Variables & Data Types
+• let, const, var
+• Strings, numbers, booleans
+• Null & undefined
+Precise: const creates an immutable binding — the variable cannot be
+reassigned, though the value it holds may still be mutable.
+const arr = [1, 2, 3];
+arr.push(4); // ￿allowed, array contents can change
+arr = [5, 6, 7]; // ￿error, reassignment not allowed
+Recap: DOM Basics
+• querySelector()
+• innerText vs innerHTML
+document.querySelector('#output').innerText = data.title;
+Recap: Changing Styles
+• .style.color = 'red'
+• .classList.toggle('dark-mode')
+Recap: Events
+• click, keydown, blur
+• addEventListener()
+Recap: Debugging
+• console.log()
+• console.error()
+• Chrome DevTools
+Warm-up Quiz
+• Q1: querySelector('#id')?
+• Q2: Why use addEventListener?
+• Q3: Which property updates text?
+Transition to Part 1: AJAX & API
+Icebreaker: Live Data
+• Gmail drafts auto-save
+• Spotify playlists
+• Twitter feed
+What is AJAX?
+• Asynchronous JavaScript + XML
+• Update page without reload
+From XMLHttpRequest (XHR) → Fetch
+• Old: XMLHttpRequest (verbose)
+• New: fetch() with Promises
+// Old: XMLHttpRequest
+const xhr = new XMLHttpRequest();
+xhr.open("GET", "https://jsonplaceholder.typicode.com/posts/1");
+xhr.onload = function () {
+if (xhr.status === 200) {
+const data = JSON.parse(xhr.responseText);
+console.log(data);
+}
+};
+xhr.send();
+// New: Fetch
+fetch("https://jsonplaceholder.typicode.com/posts/1")
+.then(res => res.json())
+.then(data => console.log(data));
+What Do We Get Back from APIs?
+• APIs return data, not HTML
+• Common formats: XML, JSON, CSV
+• Parse → then render in DOM
+Why JSON Wins
+• Lightweight
+• Human-readable
+• Native to JS
+// Jason
+{ "id": 1,
+"title": "Hello" }
+// XML
+<post><id>1</id>
+<title>Hello</title></post>
+APIs Everywhere
+• REST endpoints
+• SaaS APIs
+• Microservices
+• Public vs Private APIs
+• Examples: Payments, Maps, AI models
+UX Impact of APIs
+• Bad: blank screen
+• Good: spinner, inline error, retry
+Case Study
+• Twitter feed auto-refresh
+• Gmail draft auto-save
+Transition to Part 2: JavaScript
+Foundations for APIs
+To use APIs effectively...
+• We need solid JS foundations
+• Functions, conditionals, loops, arrays
+Functions
+• Encapsulate logic
+• Use return to hand data back
+• Examples:
+function square(x){ return x*x; }
+square(5) ⇒ return 25
+async function getPost(id) {
+const res = await fetch(`.../posts/${id}`);
+return await res.json();
+}
+yes
+FUNCTIONS
+Returning Values from a Function
+Functions return values that you can use for other tasks.
+For example, the querySelector() method returns the element
+that matches a provided selector.
+You can also tell a function to stop running and provide a value using the
+return keyword:
+function add(a, b) {
+return a + b;
+}
+The value it returns can be used in other statements:
+let sum = add(1, 3);
+console.log( sum ); // logs 4 to the console
+Conditionals
+• if/else
+• Truthy vs falsy
+• Logical operators &&, ||, !
+Conditional Statements:
+if statements
+Conditional statements run only if a certain test condition is
+met.
+An if statement is one of several types of conditional statements:
+CONDITIONAL STATEMENTS
+if statements, cont’d.
+• Think of conditionals as asking a yes or no question.
+• In an if statement, if the answer is yes (the Boolean value
+true), the code runs. If the answer is no (false) nothing
+happens.
+if ( window.innerWidth < 600 ) {
+// code for narrow screen
+}
+CONDITIONAL STATEMENTS
+if...else statements
+In if...else conditional statements, alternative code is run if the
+test resolves to false.
+CONDITIONAL STATEMENTS
+if...else statements, cont’d.
+if ( window.innerWidth < 600 ) {
+// code for narrow screen
+} else {
+// code for wide screen
+}
+CONDITIONAL STATEMENTS
+Truthy and False
+Falsy values are values that are treated as a false value in the
+context of a conditional. They include:
+• 0 (zero value)
+• "" (an empty string)
+• null (nothing found)
+• undefined (a variable with no defined value)
+Truthy values are treated as true. All values are truthy unless
+they are defined as falsy.
+CONDITIONAL STATEMENTS
+Logical Operators
+Logical operators allow you to test for multiple conditions in a
+conditional statement.
+• AND operator (&&): Both conditions must be met
+if ( window.innerWidth > 320 && window.innerWidth < 600) {
+// code for screens from 321 to 599 pixels
+}
+• OR operator (||): Either of the conditions may be met
+if ( window.innerWidth > 320 || window.innerWidth < 600) {
+// code for all screens except those
+// with widths between 320 and 600px
+}
+CONDITIONAL STATEMENTS
+Logical Operators, cont’d.
+• NOT operator (!): Runs the code if the test resolves to false
+let $p = document.querySelector( 'p' );
+if (! $p ) {
+// code to run if the page
+// contains no paragraph elements
+}
+Arrays
+• An array is a list of values.
+• It is one of several value types in JavaScript that can contain
+multiple values.
+• Arrays are represented as a series of comma-separated
+items within square brackets ([ ]):
+[ value_1, value_2, value_3 ]
+• Arrays are used like any other value type:
+let grades = [ 89, 100, 76 ]
+ARRAYS
+Array Index
+• An array item’s position in the list is called its index.
+• The index of the first item is 0.
+• You use the index to reference, change, or add array items.
+ARRAYS
+Array Index, cont’d.
+• Reference an item by listing its index number in brackets:
+fish[2] // the third item in the list. "starry blenny"
+• Change an item by reassigning its value:
+fish[2] = "clown fish" // third item is now "clown fish"
+• Add an item with a new index:
+fish[3] = "mandarin dragonette" // array now has 4 items
+• To find out how many items are in an array, use the length
+property:
+fish.length // 4
+Loops
+Loops run a block of code over and over, a specific number of times.
+One option for looping code is the for loop:
+for ( let i = 1; i <=10; i++ ) {
+console.log(i);
+}
+• Setup (let i = 1;): Runs once and sets the starting value of i (index) to 1
+• Test (i <=10;): Tests a condition (is i less than or equal to 10?)
+• Change (i++): Runs after every loop iteration (increases i by 1)
+The loop repeats until the test condition returns false.
+Loops, cont’d
+NodeLists
+• A NodeList is a collection of nodes (such as elements) from a
+document.
+• NodeLists function similarly to arrays.
+• This example generates a NodeList of all the p elements a document by
+using querySelectorAll():
+let $paragraphs = document.querySelectorAll( "p" );
+• We can then get the number of items (length) in the NodeList and
+access the first item ([0]):
+$paragraphs.length; // the number of p elements in the document
+$paragraphs[0]; // the first p element in the document
+Transition to Part 3: Fetch
+• Let's fetch our first API!
+The Fetch Pattern
+fetch(url)
+.then(res => res.json())
+.then(data => console.log(data))
+Promise Chain & Terminology
+• Promise = object for async result
+• States: pending → fulfilled → rejected
+• Methods: .then(), .catch(), .finally()
+• Chaining: pass data step → step → step
+Demo A: Fetch a Post
+1. Endpoint: jsonplaceholder.typicode.com/posts/1
+2. Show title in DOM
+const res = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+const data = await res.json();
+console.log(data); // see what’s inside first
+document.querySelector("#output").innerText = data.title;Demo A: Fetch a Post
+1. Endpoint: jsonplaceholder.typicode.com/posts/1
+2. Show title in DOM
+const res = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+const data = await res.json();
+console.log(data); // see what’s inside first
+document.querySelector("#output").innerText = data.title;
+Micro-Lab 1 (5min)
+Task
+• Fetch post ID=2
+• Display title + body
+• Stretch: Try ID=150
+From Promises to Async/Await
+• .then() chaining can get long
+• Async/await = cleaner style
+• Both use Promises under the hood
+Async/Await Syntax
+async function getPost(id) {
+const res = await fetch(url);
+return await res.json(); }
+Common Mistake
+• console.log(res.json()); // Promise not data
+Correct Approach
+• const data = await res.json()
+• console.log(data)
+response.json()
+• Returns a Promise
+• Must await
+Why Async Matters
+• Don't freeze UI
+• Network latency is unpredictable
+Transition to Part 4: Error Handling
+• Fetch is powerful...
+• But things don’t always go right
+• Errors: 404s, network drops, bad JSON
+Fetch & 404s
+• Fetch rejects only on network errors
+• 404/500 still resolves
+response.ok
+• True if 200–299
+• False otherwise (for 300s, 400s, 500s)
+if (!res.ok) {
+showError(res.status);
+return; }
+const data = await res.json();
+HTTP Status Codes in Fetch
+Status code Does fetch reject? response.ok Notes
+200-299 No true Success
+300-399 No (follows
+redirect)
+false (unless
+followed to 200)
+Redirects
+400-499 No false Client errors
+(404, 429, etc.)
+500-599 No false Server errors
+Network fail Yes N/A Only case .catch()
+run
+Network vs HTTP Errors
+• Network error: offline
+• HTTP error: 404 not found
+• Different UX patterns
+Error UX Patterns
+• Inline message
+• Retry button
+• Skeleton UI
+Micro-Lab 2
+Task:
+• Handle invalid ID → show inline error
+• Else render JSON
+• Stretch: catch network errors
+Retry Pattern
+• Exponential backoff snippet
+• Retry 2–3 timesRetry Pattern
+• Exponential backoff snippet
+• Retry 2–3 times
+AbortController
+const c = new AbortController()
+fetch(url,{signal:c.signal})
+c.abort()
+Transition to Part 5: Patterns
+• Errors handled...
+• Next: real-world patterns
+• POST, headers, CORS, loading UX
+GET vs POST
+• GET: retrieve data
+• POST: send/create JSON payload
+• Example
+// GET
+fetch('/posts/1');
+// POST
+fetch('/posts', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ title: 'New post' })
+});GET vs POST
+• GET: retrieve data
+• POST: send/create JSON payload
+• Example
+// GET
+fetch('/posts/1');
+// POST
+fetch('/posts', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ title: 'New post' })
+});
+Headers
+• Content-Type: application/json
+• Why it's required
+CORS (Cross-Origin Resource Sharing)
+Basics
+• Same-origin policy: browser blocks cross-domain by default
+• CORS = server allows trusted origins
+• Headers: Access-Control-Allow-Origin
+How CORS Works (Step-by-Step)
+1. Browser enforces same-origin policy
+2. If request is cross-origin → send preflight (OPTIONS)
+3. Server replies with headers like:
+• Access-Control-Allow-Origin
+• Access-Control-Allow-Methods
+• Access-Control-Allow-Headers
+1. Browser checks → if allowed, send real request
+2. If not allowed → block response in JS
+CORS Example (Client + Server)
+• Client (frontend JS):
+fetch("https://api.example.com/data")
+.then(res => res.json())
+.then(data => console.log(data))
+.catch(err => console.error("Blocked:", err));
+• Server (Express.js example):
+app.use((req, res, next) => {
+res.header("Access-Control-Allow-Origin", "http://localhost:3000");
+res.header("Access-Control-Allow-Methods", "GET,POST");
+res.header("Access-Control-Allow-Headers", "Content-Type");
+next();
+});
+Async/Await vs .then()
+• Side-by-side comparison
+• Which is clearer?
+Fetch example:
+fetch(url).then(r => r.json()).then(d => use(d));
+Async/Await example:
+const r = await fetch(url);
+const d = await r.json();
+use(d);
+Loading UX
+Spinner vs skeleton UI
+• Spinner: abstract waiting
+• Skeleton: layout placeholder
+Progressive Enhancement
+• Fallback content if JS fails
+• Graceful degradation
+Micro-Lab 3
+Task
+• Add spinner during fetch
+• Stretch: hide spinner on error
+Transition to Labs
+• Practice everything
+• Weather Widget + Search-as-you-type
+Capstone Lab 1: Weather Widget
+• Fetch weather API
+• Show temperature, humidity, wind
+• Display in card UI
+Lab 1 Instructions
+• Step 1: Fetch geocode
+• Step 2: Fetch weather
+• Step 3: Render in DOM
+• Step 4: Add spinner
+Lab 1 Stretch
+• Offline fallback with sample_weather.json
+• Cache last successful result
+Capstone Lab 2: Search-as-you-
+type
+• Input → fetch users
+• Render dynamic list
+• Use debounce
+Lab 2 Instructions
+• Show spinner during load
+• Retry on fail
+• Filter by name
+Lab 2 Stretch
+• Highlight matching text
+• Cache previous queries
+• Keyboard navigation
+Wrap-Up Quiz
+• Q1: Does fetch throw on 404?
+• Q2: What does response.json() return?
+• Q3: Name one error UX anti-pattern
+Key Takeaways
+• Fetch = modern AJAX
+• JSON = lingua franca
+• UX = graceful failure
+Next Week Preview
+• Week 6: React Basics with MUI
+Assignment
+• Reading: Robbins, Learning Web Design — Ch.
+23
+• Quiz 1 will be published later today and due
+on Sept 28th, 5pm.
